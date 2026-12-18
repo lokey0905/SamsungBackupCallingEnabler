@@ -34,6 +34,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -69,7 +70,7 @@ internal object Links {
 private class GuidePage(val title: String, val content: @Composable ColumnScope.() -> Unit)
 
 /** 「配對並啟動 Shizuku」在說明卡片中的頁碼（從 0 起算）。 */
-const val GUIDE_PAGE_SHIZUKU = 2
+const val GUIDE_PAGE_SHIZUKU = 3
 
 /** 使用說明與注意事項：可左右滑動的卡片。 */
 @Composable
@@ -174,6 +175,42 @@ private fun NumberedStep(n: Int, text: String, action: (@Composable () -> Unit)?
     }
 }
 
+/** 比較用的小區塊；有 tag 的是本 App 開啟的功能，用強調色。 */
+@Composable
+private fun CompareTile(title: String, vararg lines: String, tag: String? = null) {
+    val highlight = tag != null
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(16.dp),
+        color = if (highlight) MaterialTheme.colorScheme.primaryContainer
+        else MaterialTheme.colorScheme.surfaceContainerHighest,
+        contentColor = if (highlight) MaterialTheme.colorScheme.onPrimaryContainer
+        else MaterialTheme.colorScheme.onSurface
+    ) {
+        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    title,
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.weight(1f)
+                )
+                if (tag != null) {
+                    Surface(shape = RoundedCornerShape(8.dp), color = MaterialTheme.colorScheme.primary) {
+                        Text(
+                            tag,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onPrimary,
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
+                        )
+                    }
+                }
+            }
+            lines.forEach { Bullet(it) }
+        }
+    }
+}
+
 /** 外部連結的小卡片按鈕：標題、一句說明、來源。 */
 @Composable
 private fun LinkCard(
@@ -266,6 +303,33 @@ private fun guidePages(): List<GuidePage> {
                     modifier = Modifier.weight(1f).fillMaxHeight()
                 )
             }
+        },
+        GuidePage("和 Wi-Fi 通話有什麼不同") {
+            Paragraph("在國外要用台灣門號打電話、收簡訊，有三種方式：")
+            CompareTile(
+                "Wi-Fi 通話（VoWiFi）",
+                "透過 Wi-Fi 連回台灣電信商。",
+                "一定要連上 Wi-Fi，離開 Wi-Fi 就不能用。",
+                "手機內建，不需要本 App。"
+            )
+            CompareTile(
+                "備份通話（Cross-SIM）",
+                "一樣連回台灣電信商，但改走第二張卡的行動數據。",
+                "不用 Wi-Fi，台灣門號也不用開漫遊。",
+                "三星內建，但台灣門號預設沒有開放，本 App 就是用來打開它。",
+                "會用到第二張卡的數據流量。",
+                tag = "本 App"
+            )
+            CompareTile(
+                "國際漫遊",
+                "台灣門號直接連上國外電信的網路。",
+                "不需要第二張卡，但要另外開通，通常費用較高。"
+            )
+            NoticeBox(
+                Level.Info, "和 Wi-Fi 通話的關係",
+                "備份通話是建立在 Wi-Fi 通話的技術上。有 Wi-Fi 時手機會用 Wi-Fi 通話；沒有 Wi-Fi、台灣門號又沒有訊號或訊號很差時，" +
+                    "才改走第二張卡。所以台灣門號要支援並開啟 Wi-Fi 通話，不支援的門號（例如台灣之星）就無法使用。"
+            )
         },
         GuidePage("使用前注意") {
             NoticeBox(Level.Error, "實驗性功能，請自行承擔風險") {
