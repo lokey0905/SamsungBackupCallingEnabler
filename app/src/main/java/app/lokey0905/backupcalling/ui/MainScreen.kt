@@ -395,7 +395,7 @@ private fun ProfileStep(ui: UiState, vm: MainViewModel, onImport: () -> Unit) {
             ProfileOption(
                 selected = ui.profileKey == key,
                 title = "${c.name} ${c.mno}",
-                tag = if (c.support == Support.Verified) "作者實測" else "未實測",
+                tag = if (c.support == Support.Verified) "開發者實測" else "未實測",
                 tagLevel = if (c.support == Support.Verified) Level.Ok else Level.Warn,
                 description = c.summary,
                 simTag = d?.simFor(c.mno)?.let { "你的 SIM ${it.slot}" },
@@ -436,7 +436,7 @@ private fun ProfileStep(ui: UiState, vm: MainViewModel, onImport: () -> Unit) {
                     Text("Cross-SIM（Backup Calling）", style = MaterialTheme.typography.bodyLarge)
                     Text(
                         if (ui.crossSimOn) "開啟：cross_sim_enable = on"
-                        else "關閉：cross_sim_enable = off（作者未完整驗證）",
+                        else "關閉：cross_sim_enable = off（尚未完整驗證）",
                         style = MaterialTheme.typography.bodySmall,
                         color = if (ui.crossSimOn) MaterialTheme.colorScheme.onSurfaceVariant else warningColor
                     )
@@ -703,10 +703,10 @@ private fun CarrierConfigStep(ui: UiState, vm: MainViewModel) {
     val installed = remember { context.isAppInstalled(PIXEL_IMS_PACKAGE) }
     StepCard(
         number = null, title = "選用：Carrier Config（Pixel IMS）", state = StepState.Optional,
-        subtitle = "作者另外搭配使用的輔助設定", initiallyExpanded = false
+        subtitle = "非必要：開發者另外搭配的輔助設定", initiallyExpanded = false
     ) {
         Text(
-            "作者另外用 Pixel IMS 替中華電信 SIM 開啟 VoLTE、VoWiFi 等設定。只用 Pixel IMS 在三星上無效，關鍵還是上面的設定檔。",
+            "開發者另外用 Pixel IMS 替中華電信 SIM 開啟 VoLTE、VoWiFi 等設定。只用 Pixel IMS 在三星上無效，關鍵還是上面的設定檔。",
             style = MaterialTheme.typography.bodyMedium
         )
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

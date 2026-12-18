@@ -101,7 +101,7 @@ object SideloadConfig {
                 Support.Verified -> Unit
                 Support.Likely, Support.Unlikely, Support.Unsupported ->
                     warnings += "${carrier.name}（${e.mnoName}）：${carrier.summary}"
-                null -> warnings += "${e.mnoName} 不是已知的台灣電信商，作者只實測過 CHT_TW"
+                null -> warnings += "${e.mnoName} 不是已知的台灣電信商，開發者只實測過 CHT_TW"
             }
         }
         ParsedConfig(entries, root.optString("note").takeIf { it.isNotBlank() }, warnings)

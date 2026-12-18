@@ -324,11 +324,11 @@ private fun guidePages(): List<GuidePage> {
             )
         },
         GuidePage("讓 Cross-SIM 生效") {
-            NumberedStep(1, "兩張卡都要啟用：ePDG 要兩個卡槽都是 SIM READY 才會開啟 Cross-SIM。設定檔已經載入的話，第二張卡啟用時會自動開啟。")
+            NumberedStep(1, "兩張卡都要在「SIM 卡管理員」裡啟用，Cross-SIM 才會開啟。設定檔已經載入的話，第二張卡一啟用就會自動開啟，不用再按任何按鈕。")
             NumberedStep(2, "台灣門號要開啟 Wi-Fi 通話（設定 > 連接 > Wi-Fi 通話）。")
             NumberedStep(3, "生效後到「設定 > 連接 > SIM 卡管理員」開啟「數據切換與備份通話」（原本叫「數據切換」）。")
             NumberedStep(4, "在國外關閉 Wi-Fi，讓第二張卡上網，打電話或收簡訊確認。")
-            NoticeBox(Level.Info, "作者的環境") {
+            NoticeBox(Level.Info, "開發者的測試環境") {
                 Bullet("中華電信 SIM 在卡槽 1")
                 Bullet("日本 au / IIJ 數據卡在卡槽 2")
             }

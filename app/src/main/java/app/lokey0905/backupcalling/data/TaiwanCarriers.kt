@@ -24,11 +24,11 @@ object TaiwanCarriers {
 
     val CHT = CarrierSupport(
         mno = "CHT_TW", name = "中華電信", mccmnc = "46692", support = Support.Verified,
-        summary = "作者在日本實測成功",
+        summary = "開發者在日本實測成功",
         details = listOf(
             "ePDG：epdg.epc.mnc092.mcc466.pub.3gppnetwork.org",
             "Wi-Fi 通話預設開啟",
-            "作者在日本實測：出現 Backup Calling，也收得到簡訊"
+            "開發者在日本實測：出現 Backup Calling，也收得到簡訊"
         )
     )
 
